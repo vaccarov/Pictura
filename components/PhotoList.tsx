@@ -1,15 +1,20 @@
 
+import { usePhotoModal } from '@context/PhotoModalContext';
 import { Photo } from '@types/Photo';
 import { PhotoListProps } from '@types/PhotoListProps';
 import React from 'react';
-import { ActivityIndicator, Dimensions, FlatList, Image, StyleSheet, TouchableOpacity } from 'react-native';
+import { ActivityIndicator, FlatList, Image, TouchableOpacity } from 'react-native';
 
-const PhotoList: React.FC<PhotoListProps> = ({ photos, onEndReached, loading }) => {
+const PhotoList: React.FC<PhotoListProps> = ({ imageSize, photos, onEndReached, loading }) => {
+  const { toggleModal } = usePhotoModal();
   const renderItem = ({ item }: { item: Photo }) => (
-    <TouchableOpacity onPress={() => console.log('later open popup here')}>
+    <TouchableOpacity onPress={() => toggleModal(item)}>
       <Image
         source={{ uri: `https://picsum.photos/id/${item.id}/400/400` }} 
-        style={styles.image} 
+        style={{
+          width: imageSize,
+          height: imageSize,
+        }} 
       />
     </TouchableOpacity>
   );
@@ -31,14 +36,5 @@ const PhotoList: React.FC<PhotoListProps> = ({ photos, onEndReached, loading }) 
     />
   );
 };
-
-const imageSize: number = Dimensions.get('window').width / 3;
-
-const styles = StyleSheet.create({
-  image: {
-    width: imageSize,
-    height: imageSize,
-  },
-});
 
 export default PhotoList;

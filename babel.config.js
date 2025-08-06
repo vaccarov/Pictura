@@ -10,6 +10,7 @@ module.exports = function(api) {
           alias: {
             '@api': './api',
             '@constants': './constants',
+            '@context': './context',
             '@types': './types',
             '@components': './components',
             '@screens': './screens',

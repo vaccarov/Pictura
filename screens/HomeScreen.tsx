@@ -1,6 +1,5 @@
-
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, Dimensions } from 'react-native';
 import PhotoList from '@components/PhotoList';
 import { Photo } from '@types/Photo';
 import { getPhotos } from '@api/photos';
@@ -9,7 +8,8 @@ const HomeScreen: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [page, setPage] = useState<number>(1);
-
+  const imageSize: number = Dimensions.get('window').width / 3;
+  
   const fetchPhotos = async (): Promise<void> => {
     if (loading) return;
     setLoading(true);
@@ -30,6 +30,7 @@ const HomeScreen: React.FC = () => {
   return (
     <View style={styles.container}>
       <PhotoList
+        imageSize={imageSize}
         photos={photos}
         onEndReached={fetchPhotos}
         loading={loading}

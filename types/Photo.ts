@@ -1,4 +1,8 @@
 export interface Photo {
   id: string;
-  uri: string;
+  author: string;
+  width: number;
+  height: number;
+  url: string;
+  download_url: string;
 }
