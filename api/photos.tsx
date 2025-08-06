@@ -1,19 +1,13 @@
-import { UNSPLASH_ACCESS_KEY } from '@env';
-import axios from 'axios';
+import { UnsplashSearchResponse } from '@types/Unsplash';
+import { AxiosResponse } from 'axios';
+import { unsplashClient } from './unsplashClient';
 
-const unsplashClient = axios.create({
-  baseURL: 'https://api.unsplash.com',
-  headers: {
-    Authorization: `Client-ID ${UNSPLASH_ACCESS_KEY}`,
-  },
-});
-
-export const getPhotos = (page = 1, query = 'vegetables') => {
-  return unsplashClient.get('/search/photos', {
+export const getPhotos = async (page: number = 1, query: string = 'vegetables'): Promise<AxiosResponse<UnsplashSearchResponse>> => {
+  return unsplashClient.get<UnsplashSearchResponse>('/search/photos', {
     params: {
       query,
       page,
-      per_page: 4,
+      per_page: 11, // 21 without limitation
     },
   });
 };

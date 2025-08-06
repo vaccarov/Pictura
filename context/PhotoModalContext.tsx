@@ -1,21 +1,49 @@
-
+import { imageContainerWidth, modalHorizontalMargin, modalHorizontalPadding, modalImageHeight } from '@constants/Layout';
 import { Photo } from '@types/Photo';
 import { PhotoModalContextType } from '@types/PhotoModalContextType';
-import React, { createContext, ReactNode, useContext, useState } from 'react';
-import { Dimensions, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
+import React, { createContext, ReactNode, useContext, useRef, useState } from 'react';
+import { FlatList, Modal, StyleSheet, Text, TouchableOpacity, View, ViewToken } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
 const PhotoModalContext = createContext<PhotoModalContextType | undefined>(undefined);
 
 export const PhotoModalProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [modalVisible, setModalVisible] = useState(false);
-  const [selectedImage, setSelectedImage] = useState<Photo | null>(null);
+  const [modalVisible, setModalVisible] = useState<boolean>(false);
+  const [allPhotos, setAllPhotos] = useState<Photo[]>([]);
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const flatListRef = useRef<FlatList<Photo>>(null);
 
-  const toggleModal = (image?: Photo) => {
-    setSelectedImage(image || null);
-    setModalVisible(!!image);
+  const toggleModal = (photos: Photo[] = [], initialIndex: number = 0): void => {
+    setAllPhotos(photos);
+    setCurrentIndex(initialIndex);
+    setModalVisible(photos.length > 0);
   };
+
+  const onViewableItemsChanged = useRef(({
+    viewableItems
+  }: { viewableItems: ViewToken[] }) => {
+    if (viewableItems.length > 0) {
+      setCurrentIndex(viewableItems[0].index || 0);
+    }
+  });
+
+  const viewabilityConfig = useRef<{ itemVisiblePercentThreshold: number }>({
+    itemVisiblePercentThreshold: 50
+  });
+
+  const renderPhotoItem = ({ item }: { item: Photo }): React.ReactElement => (
+    <View style={styles.fullImageContainer}>
+      <Image
+        source={[item.urls.small, item.urls.regular]}
+        style={styles.fullImage}
+        contentFit="contain"
+        transition={1000}
+        cachePolicy="memory-disk"
+      />
+      <Text style={styles.authorText}>Author: {item.user.name}</Text>
+    </View>
+  );
 
   return (
     <PhotoModalContext.Provider value={{ toggleModal }}>
@@ -28,19 +56,23 @@ export const PhotoModalProvider: React.FC<{ children: ReactNode }> = ({ children
         statusBarTranslucent={true}>
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
-            {selectedImage && (
-              <>
-                <View style={styles.imageView}>
-                  <Image
-                    source={[selectedImage.urls.small, selectedImage.urls.regular]}
-                    style={styles.fullImage}
-                    contentFit="contain"
-                    transition={1000}
-                  />
-                </View>
-                <Text style={styles.authorText}>Author: {selectedImage.user.name}</Text>
-              </>
-            )}
+            <FlatList
+              ref={flatListRef}
+              data={allPhotos}
+              renderItem={renderPhotoItem}
+              keyExtractor={(item: Photo) => item.id}
+              horizontal
+              pagingEnabled
+              showsHorizontalScrollIndicator={false}
+              onViewableItemsChanged={onViewableItemsChanged.current}
+              viewabilityConfig={viewabilityConfig.current}
+              initialScrollIndex={currentIndex}
+              getItemLayout={(_data: any, index: number) => ({
+                length: imageContainerWidth,
+                offset: imageContainerWidth * index,
+                index,
+              })}
+            />
             <TouchableOpacity
               style={styles.closeButton}
               onPress={() => toggleModal()}>
@@ -69,21 +101,22 @@ const styles = StyleSheet.create({
   modalView: {
     backgroundColor: 'white',
     borderRadius: 20,
-    padding: 25,
+    padding: modalHorizontalPadding,
     alignItems: 'center',
     flex: 1,
     elevation: 5,
-    marginHorizontal: 20,
+    marginHorizontal: modalHorizontalMargin,
     marginVertical: 80
   },
-  imageView: {
-    flex: 1,
+  fullImageContainer: {
+    width: imageContainerWidth,
+    height: modalImageHeight,
+    justifyContent: 'center',
     alignItems: 'center',
-    justifyContent: 'center'
   },
   fullImage: {
-    width: Dimensions.get('window').width * 0.8,
-    height: Dimensions.get('window').height * 0.7,
+    width: '100%',
+    height: '100%',
   },
   closeButton: {
     position: 'absolute',

@@ -19,22 +19,18 @@ Also note that I fully rely on a free API in order to fetch and filter images ba
 * show placeholders images in 3 rows like instagram
 * click on image shows it in a popup
 * handle cache to avoid redownloading images
+* Modal backdrop should fill the entire screen
+* Slide images from the popup
+* Remove tabs, search can be done in one page
+* Add + icon on bottom right that triggers search
 
 ## Remains to be done
-* Remove tabs, search can be done in one page
-Add + icon on bottom right that triggers input/filters buttons
-* Modal backdrop should fill the entire screen
-* Slide images from the popup or use arrows
-search images feature (TBD if there is an image provider that have keywords or filtering options)
 pinch to zoom change the grid disposition
 ...
 
 code and UI improvments:
-first opening helper
-lint code
-clear separation of css, unification of style/colors/paddings/margins using constants
-improve the design (header should disspear when scrolling down)
-separate providers/contexts instead of setting them in AppNavigator
-translate raw text
-
-the Modal backdrop should fill the entire screen, instead now it's not filling the top and bottom of the screen, while homescreen allows to use this space. It's the same problem when clicking on fab button, backdrop doesn't cover all the screen
+* first opening helper
+* lint code
+* clear separation of css, unification of style/colors/* paddings/margins using constants
+* separate providers/contexts instead of setting them in AppNavigator
+* translate raw text
