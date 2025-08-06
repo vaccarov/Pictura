@@ -3,18 +3,20 @@ import { usePhotoModal } from '@context/PhotoModalContext';
 import { Photo } from '@types/Photo';
 import { PhotoListProps } from '@types/PhotoListProps';
 import React from 'react';
-import { ActivityIndicator, FlatList, Image, TouchableOpacity } from 'react-native';
+import { ActivityIndicator, FlatList, TouchableOpacity } from 'react-native';
+import { Image } from 'expo-image';
 
 const PhotoList: React.FC<PhotoListProps> = ({ imageSize, photos, onEndReached, loading }) => {
   const { toggleModal } = usePhotoModal();
   const renderItem = ({ item }: { item: Photo }) => (
     <TouchableOpacity onPress={() => toggleModal(item)}>
       <Image
-        source={{ uri: `https://picsum.photos/id/${item.id}/400/400` }} 
+        source={{ uri: item.urls.small }} 
         style={{
           width: imageSize,
           height: imageSize,
         }} 
+        contentFit="cover"
       />
     </TouchableOpacity>
   );

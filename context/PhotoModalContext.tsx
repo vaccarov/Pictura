@@ -2,7 +2,8 @@
 import { Photo } from '@types/Photo';
 import { PhotoModalContextType } from '@types/PhotoModalContextType';
 import React, { createContext, ReactNode, useContext, useState } from 'react';
-import { ActivityIndicator, Dimensions, Image, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Dimensions, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image } from 'expo-image';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
 const PhotoModalContext = createContext<PhotoModalContextType | undefined>(undefined);
@@ -10,12 +11,10 @@ const PhotoModalContext = createContext<PhotoModalContextType | undefined>(undef
 export const PhotoModalProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedImage, setSelectedImage] = useState<Photo | null>(null);
-  const [imageLoading, setImageLoading] = useState<boolean>(true);
 
   const toggleModal = (image?: Photo) => {
     setSelectedImage(image || null);
     setModalVisible(!!image);
-    setImageLoading(!image);
   };
 
   return (
@@ -25,24 +24,21 @@ export const PhotoModalProvider: React.FC<{ children: ReactNode }> = ({ children
         animationType="slide"
         transparent={true}
         visible={modalVisible}
-        onRequestClose={() => toggleModal()}>
+        onRequestClose={() => toggleModal()}
+        statusBarTranslucent={true}>
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
             {selectedImage && (
               <>
                 <View style={styles.imageView}>
-                  {imageLoading && (
-                    <ActivityIndicator size="large" color="#0000ff" />
-                  )}
                   <Image
-                    source={{ uri: `https://picsum.photos/id/${selectedImage.id}/800/800` }}
-                    style={[styles.fullImage, imageLoading ? { display: 'none' } : {}]}
-                    resizeMode="contain"
-                    onLoadStart={() => setImageLoading(true)}
-                    onLoadEnd={() => setImageLoading(false)}
+                    source={[selectedImage.urls.small, selectedImage.urls.regular]}
+                    style={styles.fullImage}
+                    contentFit="contain"
+                    transition={1000}
                   />
                 </View>
-                <Text style={styles.authorText}>Author: {selectedImage.author}</Text>
+                <Text style={styles.authorText}>Author: {selectedImage.user.name}</Text>
               </>
             )}
             <TouchableOpacity
@@ -69,8 +65,6 @@ const styles = StyleSheet.create({
   centeredView: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.8)',
-    paddingHorizontal: 20,
-    paddingVertical: 80,
   },
   modalView: {
     backgroundColor: 'white',
@@ -79,6 +73,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flex: 1,
     elevation: 5,
+    marginHorizontal: 20,
+    marginVertical: 80
   },
   imageView: {
     flex: 1,
