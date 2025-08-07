@@ -5,12 +5,14 @@ import { Photo } from '@types/Photo';
 import { UnsplashSearchResponse } from '@types/Unsplash';
 import { AxiosResponse } from 'axios';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector, GestureUpdateEvent, PinchGestureHandlerEventPayload } from 'react-native-gesture-handler';
 import { Button, FAB, TextInput } from 'react-native-paper';
 import { runOnJS, SharedValue, useSharedValue } from 'react-native-reanimated';
 
 const HomeScreen: React.FC = () => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState<boolean>(false);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [page, setPage] = useState<number>(1);
@@ -94,12 +96,12 @@ const HomeScreen: React.FC = () => {
           <Pressable style={styles.modalContainer} onPress={() => setModalVisible(false)}>
             <View style={styles.modalContent} onStartShouldSetResponder={() => true} onResponderRelease={(e) => e.stopPropagation()}>
               <TextInput
-                label="Search for photos..."
+                label={t('homeScreen.searchPlaceholder')}
                 value={searchQuery}
                 onChangeText={setSearchQuery}
                 mode="outlined"
               />
-              <Button mode="contained" onPress={handleSearch}>Search</Button>
+              <Button mode="contained" onPress={handleSearch}>{t('homeScreen.searchButton')}</Button>
             </View>
           </Pressable>
         </Modal>

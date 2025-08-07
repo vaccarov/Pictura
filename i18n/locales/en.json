@@ -1,0 +1,16 @@
+{
+  "welcomeModal": {
+    "title": "Welcome to Moment!",
+    "joke": "The outdated date/time library? No, the brand new app!",
+    "message": "This is a simple photo browsing app. You can search for photos, view them in a modal, and even pinch to zoom on the home screen to change the grid layout!",
+    "button": "Got it!"
+  },
+  "homeScreen": {
+    "searchPlaceholder": "Search for photos...",
+    "searchButton": "Search",
+    "colorPlaceholder": "Search by color..."
+  },
+  "photoModal": {
+    "author": "Author"
+  }
+}

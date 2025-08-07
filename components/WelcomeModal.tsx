@@ -1,9 +1,12 @@
 import { WelcomeModalProps } from '@types/WelcomeModalProps';
 import React from 'react';
-import { Modal, View, Text, StyleSheet, Pressable } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from 'react-native-paper';
 
 const WelcomeModal: React.FC<WelcomeModalProps> = ({ visible, onClose }) => {
+  const { t } = useTranslation();
+
   return (
     <Modal
       animationType="slide"
@@ -14,13 +17,13 @@ const WelcomeModal: React.FC<WelcomeModalProps> = ({ visible, onClose }) => {
     >
       <Pressable style={styles.centeredView} onPress={onClose}>
         <View style={styles.modalView} onStartShouldSetResponder={() => true} onResponderRelease={(e) => e.stopPropagation()}>
-          <Text style={styles.modalTitle}>Welcome to Moment !</Text>
-          <Text style={styles.modalJoke}>The outdated date/time library ? No, the brand new app !</Text>
+          <Text style={styles.modalTitle}>{t('welcomeModal.title')}</Text>
+          <Text style={styles.modalJoke}>{t('welcomeModal.joke')}</Text>
           <Text style={styles.modalText}>
-            This is a simple photo browsing app. You can search for photos, view them in a modal, and even pinch to zoom on the home screen to change the grid layout!
+            {t('welcomeModal.message')}
           </Text>
           <Button mode="contained" onPress={onClose}>
-            Got it!
+            {t('welcomeModal.button')}
           </Button>
         </View>
       </Pressable>

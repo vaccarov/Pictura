@@ -3,12 +3,14 @@ import { Photo } from '@types/Photo';
 import { PhotoModalContextType } from '@types/PhotoModalContextType';
 import { Image } from 'expo-image';
 import React, { createContext, ReactNode, useContext, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FlatList, Modal, StyleSheet, Text, TouchableOpacity, View, ViewToken } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
 const PhotoModalContext = createContext<PhotoModalContextType | undefined>(undefined);
 
 export const PhotoModalProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const { t } = useTranslation();
   const [modalVisible, setModalVisible] = useState<boolean>(false);
   const [allPhotos, setAllPhotos] = useState<Photo[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -40,7 +42,7 @@ export const PhotoModalProvider: React.FC<{ children: ReactNode }> = ({ children
         transition={1000}
         cachePolicy="memory-disk"
       />
-      <Text style={styles.authorText}>Author: {item.user.name}</Text>
+      <Text style={styles.authorText}>{t('photoModal.author')}: {item.user.name}</Text>
     </View>
   );
 

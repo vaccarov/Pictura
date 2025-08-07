@@ -26,6 +26,7 @@ Also note that I fully rely on a free API in order to fetch and filter images ba
 * Add + icon on bottom right that triggers search layer
 * pinch to zoom change the grid disposition
 * first opening helper
+* translate raw text
 
 ## Remains to be done
 * Search by color
@@ -33,5 +34,3 @@ Also note that I fully rely on a free API in order to fetch and filter images ba
 ## code and UI improvments:
 * lint code
 * clear separation of css, unification of style/colors/* paddings/margins using constants
-* separate providers/contexts instead of setting them in AppNavigator
-* translate raw text

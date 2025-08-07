@@ -8,6 +8,7 @@ import React, { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Provider as PaperProvider } from 'react-native-paper';
 import { initializeApiErrorHandling } from './api/unsplashClient';
+import './i18n/i18n';
 
 const AppContent: React.FC = () => {
   const { showSnackbar } = useSnackbar();
