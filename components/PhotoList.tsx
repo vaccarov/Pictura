@@ -3,7 +3,7 @@ import { usePhotoModal } from '@context/PhotoModalContext';
 import { Photo } from '@types/Photo';
 import { PhotoListProps } from '@types/PhotoListProps';
 import React, { useState } from 'react';
-import { FlatList } from 'react-native';
+import { ActivityIndicator, FlatList } from 'react-native';
 import PhotoListItem from './PhotoListItem';
 
 const PhotoList: React.FC<PhotoListProps> = ({ imageSize, photos, onEndReached, loading, numColumns }) => {
@@ -31,6 +31,7 @@ const PhotoList: React.FC<PhotoListProps> = ({ imageSize, photos, onEndReached, 
         setCallOnScrollEnd(false);
       }}
       onEndReachedThreshold={0.5}
+      ListFooterComponent={<ActivityIndicator size="large" color="#0000ff" />}
     />
   );
 };

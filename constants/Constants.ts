@@ -26,7 +26,7 @@ export const SCREEN_WIDTH: number = Dimensions.get('window').width;
 export const SCREEN_HEIGHT: number = Dimensions.get('window').height;
 
 // HomeScreen
-export const INITIAL_COLUMNS: number = 2;
+export const INITIAL_COLUMNS: number = 3;
 export const MIN_COLUMNS: number = 1;
 export const MAX_COLUMNS: number = 4;
 

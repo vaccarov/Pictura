@@ -7,7 +7,7 @@ export const getPhotos = async (page: number = 1, query: string, color?: string)
     params: {
       query,
       page,
-      per_page: 3,
+      per_page: 21,
       ...(color && { color }),
     },
   });
