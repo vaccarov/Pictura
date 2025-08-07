@@ -8,9 +8,23 @@
   "homeScreen": {
     "searchPlaceholder": "写真を検索...",
     "searchButton": "検索",
-    "colorPlaceholder": "色で検索..."
+    "colorPlaceholder": "色"
   },
   "photoModal": {
     "author": "著者"
+  },
+  "color": {
+    "none": "なし",
+    "blackAndWhite": "白黒",
+    "black": "黒",
+    "white": "白",
+    "yellow": "黄",
+    "orange": "オレンジ",
+    "red": "赤",
+    "purple": "紫",
+    "magenta": "マゼンタ",
+    "green": "緑",
+    "teal": "ティール",
+    "blue": "青"
   }
 }

@@ -2,8 +2,24 @@ import { Dimensions } from 'react-native';
 
 /*** Values ***/
 export const INITIAL_SEARCH_TERM: string = 'vegetables';
+export const INITIAL_COLOR_TERM: string = '';
 export const TOTAL_COLORS: number = 16777215;
 export const HAS_LAUNCHED_KEY = 'firstTimeHelper';
+
+export const UNSPLASH_COLORS = [
+  { value: '', labelKey: 'color.none' },
+  { value: 'black_and_white', labelKey: 'color.blackAndWhite' },
+  { value: 'black', labelKey: 'color.black' },
+  { value: 'white', labelKey: 'color.white' },
+  { value: 'yellow', labelKey: 'color.yellow' },
+  { value: 'orange', labelKey: 'color.orange' },
+  { value: 'red', labelKey: 'color.red' },
+  { value: 'purple', labelKey: 'color.purple' },
+  { value: 'magenta', labelKey: 'color.magenta' },
+  { value: 'green', labelKey: 'color.green' },
+  { value: 'teal', labelKey: 'color.teal' },
+  { value: 'blue', labelKey: 'color.blue' },
+];
 
 /*** Layout ***/
 export const SCREEN_WIDTH: number = Dimensions.get('window').width;

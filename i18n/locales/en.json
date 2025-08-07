@@ -8,9 +8,23 @@
   "homeScreen": {
     "searchPlaceholder": "Search for photos...",
     "searchButton": "Search",
-    "colorPlaceholder": "Search by color..."
+    "colorPlaceholder": "Color"
   },
   "photoModal": {
     "author": "Author"
+  },
+  "color": {
+    "none": "None",
+    "blackAndWhite": "Black & White",
+    "black": "Black",
+    "white": "White",
+    "yellow": "Yellow",
+    "orange": "Orange",
+    "red": "Red",
+    "purple": "Purple",
+    "magenta": "Magenta",
+    "green": "Green",
+    "teal": "Teal",
+    "blue": "Blue"
   }
 }

@@ -8,9 +8,23 @@
   "homeScreen": {
     "searchPlaceholder": "Rechercher des photos...",
     "searchButton": "Rechercher",
-    "colorPlaceholder": "Rechercher par couleur..."
+    "colorPlaceholder": "Couleur"
   },
   "photoModal": {
     "author": "Auteur"
+  },
+  "color": {
+    "none": "Aucune",
+    "blackAndWhite": "Noir & Blanc",
+    "black": "Noir",
+    "white": "Blanc",
+    "yellow": "Jaune",
+    "orange": "Orange",
+    "red": "Rouge",
+    "purple": "Violet",
+    "magenta": "Magenta",
+    "green": "Vert",
+    "teal": "Bleu sarcelle",
+    "blue": "Bleu"
   }
 }
