@@ -1,26 +1,31 @@
 import { getPhotos } from '@api/photos';
 import PhotoList from '@components/PhotoList';
+import { INITIAL_COLUMNS, INITIAL_SEARCH_TERM, SCREEN_WIDTH } from '@constants/Constants';
 import { Photo } from '@types/Photo';
 import { UnsplashSearchResponse } from '@types/Unsplash';
 import { AxiosResponse } from 'axios';
 import React, { useEffect, useState } from 'react';
-import { Button, Modal, StyleSheet, TextInput, View } from 'react-native';
-import { FAB } from 'react-native-paper';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Button, FAB, TextInput } from 'react-native-paper';
 
 const HomeScreen: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [page, setPage] = useState<number>(1);
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchQuery, setSearchQuery] = useState<string>(INITIAL_SEARCH_TERM);
   const [modalVisible, setModalVisible] = useState<boolean>(false);
   
-  const fetchPhotos = async (query: string = '', reset: boolean = false): Promise<void> => {
+  useEffect(() => {
+    fetchPhotos();
+  }, []);
+
+  const fetchPhotos = async (pageToFetch?: number): Promise<void> => {
     if (loading) return;
     setLoading(true);
     try {
-      const currentPage: number = reset ? 1 : page;
-      const response: AxiosResponse<UnsplashSearchResponse> = await getPhotos(currentPage, query);
-      if (reset) {
+      const currentPage: number = pageToFetch || page;
+      const response: AxiosResponse<UnsplashSearchResponse> = await getPhotos(currentPage, searchQuery);
+      if (pageToFetch === 1) {
         setPhotos(response.data.results);
       } else {
         setPhotos((prevPhotos: Photo[]) => [...prevPhotos, ...response.data.results]);
@@ -30,23 +35,31 @@ const HomeScreen: React.FC = () => {
       console.log(error);
     }
     setLoading(false);
-  };
+  }
 
-  useEffect(() => {
-    fetchPhotos('vegetables', true);
-  }, []);
+  const handleLoadMore = () => {
+    if (!loading) {
+      setPage((prevPage: number) => {
+        const nextPage: number = prevPage + 1;
+        fetchPhotos(nextPage);
+        return nextPage;
+      });
+    }
+  }
 
   const handleSearch = (): void => {
-    fetchPhotos(searchQuery, true);
+    setPage(1);
+    fetchPhotos(1);
     setModalVisible(false);
   };
 
   return (
     <View style={styles.container}>
       <PhotoList
+        imageSize={SCREEN_WIDTH/INITIAL_COLUMNS}
+        numColumns={INITIAL_COLUMNS}
         photos={photos}
-        onEndReached={() => {}}
-        // onEndReached={() => fetchPhotos(searchQuery, false)}
+        onEndReached={handleLoadMore}
         loading={loading}
       />
       <FAB
@@ -61,17 +74,17 @@ const HomeScreen: React.FC = () => {
         onRequestClose={() => setModalVisible(false)}
         statusBarTranslucent={true}
       >
-        <View style={styles.modalContainer}>
-          <View style={styles.modalContent}>
+        <Pressable style={styles.modalContainer} onPress={() => setModalVisible(false)}>
+          <View style={styles.modalContent} onStartShouldSetResponder={() => true} onResponderRelease={(e) => e.stopPropagation()}>
             <TextInput
-              style={styles.input}
-              placeholder="Search for photos..."
+              label="Search for photos..."
               value={searchQuery}
               onChangeText={setSearchQuery}
+              mode="outlined"
             />
-            <Button title="Search" onPress={handleSearch} />
+            <Button mode="contained" onPress={handleSearch}>Search</Button>
           </View>
-        </View>
+        </Pressable>
       </Modal>
     </View>
   );
@@ -94,17 +107,11 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
   modalContent: {
+    gap: 20,
     backgroundColor: '#fff',
     padding: 20,
     borderRadius: 10,
     width: '80%',
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    padding: 10,
-    marginBottom: 10,
-    borderRadius: 5,
   },
 });
 

@@ -1,4 +1,4 @@
-import { imageContainerWidth, modalHorizontalMargin, modalHorizontalPadding, modalImageHeight } from '@constants/Layout';
+import { HORIZONTAL_MARGIN, HORIZONTAL_PADDING, IMAGE_CONTAINER_WIDTH, IMAGE_HEIGHT } from '@constants/Constants';
 import { Photo } from '@types/Photo';
 import { PhotoModalContextType } from '@types/PhotoModalContextType';
 import { Image } from 'expo-image';
@@ -12,7 +12,6 @@ export const PhotoModalProvider: React.FC<{ children: ReactNode }> = ({ children
   const [modalVisible, setModalVisible] = useState<boolean>(false);
   const [allPhotos, setAllPhotos] = useState<Photo[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const flatListRef = useRef<FlatList<Photo>>(null);
 
   const toggleModal = (photos: Photo[] = [], initialIndex: number = 0): void => {
     setAllPhotos(photos);
@@ -57,7 +56,6 @@ export const PhotoModalProvider: React.FC<{ children: ReactNode }> = ({ children
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
             <FlatList
-              ref={flatListRef}
               data={allPhotos}
               renderItem={renderPhotoItem}
               keyExtractor={(item: Photo) => item.id}
@@ -68,8 +66,8 @@ export const PhotoModalProvider: React.FC<{ children: ReactNode }> = ({ children
               viewabilityConfig={viewabilityConfig.current}
               initialScrollIndex={currentIndex}
               getItemLayout={(_data: any, index: number) => ({
-                length: imageContainerWidth,
-                offset: imageContainerWidth * index,
+                length: IMAGE_CONTAINER_WIDTH,
+                offset: IMAGE_CONTAINER_WIDTH * index,
                 index,
               })}
             />
@@ -101,16 +99,16 @@ const styles = StyleSheet.create({
   modalView: {
     backgroundColor: 'white',
     borderRadius: 20,
-    padding: modalHorizontalPadding,
+    padding: HORIZONTAL_PADDING,
     alignItems: 'center',
     flex: 1,
     elevation: 5,
-    marginHorizontal: modalHorizontalMargin,
+    marginHorizontal: HORIZONTAL_MARGIN,
     marginVertical: 80
   },
   fullImageContainer: {
-    width: imageContainerWidth,
-    height: modalImageHeight,
+    width: IMAGE_CONTAINER_WIDTH,
+    height: IMAGE_HEIGHT,
     justifyContent: 'center',
     alignItems: 'center',
   },
