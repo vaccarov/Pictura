@@ -20,6 +20,7 @@ const PhotoList: React.FC<PhotoListProps> = ({ imageSize, photos, onEndReached, 
 
   return (
     <FlatList
+      key={numColumns.toString()}
       data={photos}
       renderItem={renderItem}
       keyExtractor={(item: Photo) => item.id}

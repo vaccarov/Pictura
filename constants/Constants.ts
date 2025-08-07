@@ -11,7 +11,7 @@ export const SCREEN_HEIGHT: number = Dimensions.get('window').height;
 // HomeScreen
 export const INITIAL_COLUMNS: number = 2;
 export const MIN_COLUMNS: number = 1;
-export const MAX_COLUMNS: number = 5;
+export const MAX_COLUMNS: number = 4;
 
 // PhotoModalContext related dimensions
 export const HORIZONTAL_PADDING: number = 25;
