@@ -3,6 +3,7 @@ import { Dimensions } from 'react-native';
 /*** Values ***/
 export const INITIAL_SEARCH_TERM: string = 'vegetables';
 export const TOTAL_COLORS: number = 16777215;
+export const HAS_LAUNCHED_KEY = 'firstTimeHelper';
 
 /*** Layout ***/
 export const SCREEN_WIDTH: number = Dimensions.get('window').width;
