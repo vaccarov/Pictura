@@ -1,7 +1,6 @@
 {
   "welcomeModal": {
-    "title": "Bienvenue sur Moment!",
-    "joke": "La bibliothèque de date/heure obsolète ? Non, la toute nouvelle application !",
+    "title": "Bienvenue sur Pictura!",
     "message": "Ceci est une application simple de navigation photo. Vous pouvez rechercher des photos, les visualiser dans une modale, et même pincer pour zoomer sur l'écran d'accueil pour changer la disposition de la grille !",
     "button": "Compris !"
   },

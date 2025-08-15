@@ -18,7 +18,6 @@ const WelcomeModal: React.FC<WelcomeModalProps> = ({ visible, onClose }) => {
       <Pressable style={styles.centeredView} onPress={onClose}>
         <View style={styles.modalView} onStartShouldSetResponder={() => true} onResponderRelease={(e) => e.stopPropagation()}>
           <Text style={styles.modalTitle}>{t('welcomeModal.title')}</Text>
-          <Text style={styles.modalJoke}>{t('welcomeModal.joke')}</Text>
           <Text style={styles.modalText}>
             {t('welcomeModal.message')}
           </Text>
@@ -58,11 +57,6 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: 'bold',
     textAlign: 'center',
-  },
-  modalJoke: {
-    textAlign: 'center',
-    fontStyle: 'italic',
-    fontSize: 10,
   },
   modalText: {
     textAlign: 'center',

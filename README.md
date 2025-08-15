@@ -1,15 +1,16 @@
-# Moment
+# Pictura
 
-"Moment" is a mobile application built with React Native and Expo, designed to explore and discover beautiful photos from Unsplash API.
+"Pictura" is a mobile application built with React Native and Expo, designed to explore and discover beautiful photos from Unsplash API.
 
 ## Important Note
 Because of the Unsplash free API limitations, there is a limit of 50 API calls per hour (each image have a small and a big version when you click on it). Because of this, when scrolling down, you will soon get a 403 error shown in snackbar. This is intended and would not show up with commercial use of Unsplash.
+
 * I kept using this service because of quality photos and the search by keywords and color.
-* I can easily use another unlimited free API service, but we would lose the ability to search for keywords
 
-### Presentation of Moment
+### Presentation of Pictura
 
-<img src="./assets/presentation.gif" />
+<video src="https://github.com/user-attachments/assets/97ecdc92-e86a-4ab0-8e9c-c7f059959681" controls></video>
+
 
 ## Features
 
@@ -42,7 +43,7 @@ Before you begin, ensure you have the following installed:
 1.  **Clone the repository:**
     ```bash
     git clone <repository_url>
-    cd Moment
+    cd Pictura
     ```
     (Note: Replace `<repository_url>` with the actual URL of your Git repository if you are cloning it from a remote source.)
 
@@ -136,7 +137,3 @@ Also note that I fully rely on a free API (Unsplash) in order to fetch and filte
 ```
 Why did the developer go broke? Because he used up all his cache
 ```
-
-## code and UI improvments:
-* lint code
-* clear separation of css, unification of style/colors/* paddings/margins using constants
